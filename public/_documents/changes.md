@@ -1,5 +1,20 @@
 # 框架变更日志
 
+## 10.3.25
+
+本次版本组合：`rabbit-sql 10.3.25`、`rabbit-sql-spring-boot-starter 5.3.26`。Starter 同步依赖 SQL。
+
+- 修复了 `BakiDao` 在未配置 `entityMetaProvider` 默认情况下使用调用具有实体转换操作方法时抛出空指针的问题，改为返回默认配置。
+
+### IDEA 插件 2.4.69
+
+插件版本为 `2.4.69.231-263`，IDEA 兼容范围保持 `2023.1–2026.3`（build `231–263.*`）。
+
+- 修复 **Smart create/append xql...** 在 SQL 片段已存在时仍然显示的问题。仅在别名或片段不存在时显示；`^count` / `^page` 等修饰符按原片段判断。
+- 执行时复查 SQL 片段是否已存在，避免重复追加；只允许向本地 XQL 文件追加片段。
+- 修复 XQL 文件中动态 SQL 脚本关键字 `of` / `as` / `throw` 不高亮的问题。
+- 内置依赖升级为 `rabbit-sql 10.3.24` 和 `rabbit-common 3.2.16`，推荐搭配 Starter `5.3.25`。详见 [插件使用](guides/plugin)。
+
 ## 10.3.24
 
 本次版本组合：`rabbit-common 3.2.16`、`rabbit-sql 10.3.24`、`rabbit-sql-spring-boot-starter 5.3.25`。Starter 同步依赖 SQL，SQL 同步依赖 common；IDEA 插件本次不更新。
@@ -75,7 +90,6 @@
 - 支持反引号、PostgreSQL dollar quoting、嵌套块注释、单字母函数和相邻数字；dollar quoted 内容整体作为字符串着色，RabbitScript、元数据和内联模版注释保留内部表达式配色。
 
 升级注意：日期和时间字符串转换会拒绝未识别的前后缀和非法日期；需要文本提取时请显式使用 `MostDateTime.of(String)`。`java.util.Date` 为毫秒精度，需要纳秒精度时使用 `Timestamp` 或支持纳秒的 Java 时间类型。
-
 
 相关用法已同步到 [实体操作](documents/core-entity)、[配置项](documents/core-api-config)、[JPA 适配](guides/advanced-jpa)、[实用工具](guides/utils)、[故障排查](documents/troubleshooting) 和 [升级与迁移](documents/migration)。
 
@@ -183,7 +197,7 @@
 - IDEA 插件 **Rabbit SQL** 更新版本 `2.4.59` ，新增特性和优化如下：
   - ![](../images/plugin-2.4.59.png)
   - ✅ **XQL File Manager** 控制面板完全支持解析和修改所有属性节点：`files` `pipes` `constants` `charset` `named-param-prefix`
-  - ✅ **XQL File Manager** 控制面板**管道节点**支持显示和定位源码内置管道实现
+  - ✅ **XQL File Manager** 控制面板 **管道节点**支持显示和定位源码内置管道实现
   - ✅ 项目启动和重建索引触发 XQL 配置解析逻辑优化
   - ✅ **XQL 接口代码生成器**支持配置参数 `returnType` ，`paramType` ，`pageHelperProvider` 自动生成和管理 Java 类文件
   - ✅ **XQL 接口代码生成器**添加 SQL 类型、参数类型、返回类型之间关系的规则约束，降低配置错误率
@@ -255,7 +269,7 @@
   - 动态路由数据源（不同类型数据库）通过重写此方法，来实时获取准确的数据库信息，以保证自动识别分页查询 SQL 的正确性
 - ❌ 移除方法 `BakiDao#databaseId` ,`BakiDao#metadata`
 - ⚠️ 动态 SQL 运行时常量 `_databaseId` 具体类型改为 `com.github.chengyuxing.sql.types.DatabaseInfo` ，通过 `_databaseId.name` 获取数据库名字
-- ✅ 新增命令行版本工具：**Rabbit SQL CLI**，支持 Linux/macOS/Windows 等终端
+- ✅ 新增命令行版本工具： **Rabbit SQL CLI**，支持 Linux/macOS/Windows 等终端
 
 ## 10.3.3
 
@@ -314,7 +328,10 @@
 ⚠️ 动态 SQL `#for` 指令语法调整，最新的语法结构为：
 
 ```sql
-#for item of :list [| pipe1 | pipeN | ... ] [;index as i] [;last as isLast] ...
+#for
+item of :list [| pipe1 | pipeN | ... ] [;index
+as i] [;
+last as isLast] ...
 ...
 #done
 ```

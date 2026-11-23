@@ -4,11 +4,13 @@
 
 <iframe width="100%" height="270px" src="https://plugins.jetbrains.com/embeddable/card/21403"></iframe>
 
-当前版本为 `2.4.67.231-263`，兼容 IDEA `2023.1–2026.3`（build `231–263.*`）。插件内置 `rabbit-sql 10.3.23` 与 `rabbit-common 3.2.15`，推荐项目依赖使用 Rabbit SQL `{{rabbitSqlVersion}}`、Starter `{{starterVersion}}`，使动态 SQL 解析行为保持一致。
+当前版本为 `2.4.68.231-263`，兼容 IDEA `2023.1–2026.3`（build `231–263.*`）。插件内置 `rabbit-sql 10.3.24` 与 `rabbit-common 3.2.16`，推荐项目依赖使用 Rabbit SQL `{{rabbitSqlVersion}}`、Starter `{{starterVersion}}`，使动态 SQL 解析行为保持一致。
 
 插件保留 `2.4.66` 中 IDEA 数据库表重命名触发虚拟文件异常的修复；`2.4.67` 同步升级内置核心库，包含 UUID 值转换、实体映射及动态 SQL 异常定位改进。
 
-待发布修复：新建 Pipe 弹窗的初始预览不再将 `<IPipe>` 解析成文件路径，避免 Windows 报 `Illegal char <...> ... <IPipe>.java`。遇到该问题可升级到包含此修复的插件构建。
+`2.4.67` 已修复新建 Pipe 弹窗将 `<IPipe>` 解析成文件路径的问题，初始预览改用 `MyPipe`，避免 Windows 报非法路径字符异常。
+
+`2.4.68` 修复 **Smart create/append xql...** 在 SQL 片段已存在时仍然出现的问题：仅当别名或片段缺失时显示，`^count` / `^page` 等引用修饰符按原片段判断；执行时也会复查，避免重复追加，且只向本地 XQL 文件追加内容。
 
 ## 安装插件
 
