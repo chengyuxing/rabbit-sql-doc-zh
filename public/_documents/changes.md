@@ -1,5 +1,12 @@
 # 框架变更日志
 
+## 10.3.26
+
+本次版本组合：`rabbit-sql 10.3.26`、`rabbit-sql-spring-boot-starter 5.3.27`。Starter 同步依赖 SQL。
+
+- rabbit-common 中优化了工具 `Tree` 的逻辑和 `Node` 的结构。
+- 额外的 rabbit-excel 中增加了 `HeaderConfig#ofTree` 方法，支持从树构建复杂表头，并且重构了表头组装逻辑和结构。
+
 ## 10.3.25
 
 本次版本组合：`rabbit-sql 10.3.25`、`rabbit-sql-spring-boot-starter 5.3.26`。Starter 同步依赖 SQL。
